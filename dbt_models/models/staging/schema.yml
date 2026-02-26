@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_clickstream
+    columns:
+      - name: session_id
+        tests:
+          - not_null
+      - name: event_type
+        tests:
+          - accepted_values:
+              values: ['view_item', 'add_to_cart', 'checkout', 'purchase']

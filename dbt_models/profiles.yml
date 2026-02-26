@@ -1,0 +1,11 @@
+dbt_models: 
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      host: localhost
+      port: 8123
+      user: admin
+      password: admin
+      schema: ecommerce
+      secure: False

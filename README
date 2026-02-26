@@ -1,0 +1,39 @@
+# 🚀 Real-time E-commerce Clickstream Pipeline
+
+![Python](https://img.shields.io/badge/Python-3.10-blue.svg)
+![Redpanda](https://img.shields.io/badge/Redpanda-Kafka_API-black)
+![Bytewax](https://img.shields.io/badge/Bytewax-Stream_Processing-orange)
+![ClickHouse](https://img.shields.io/badge/ClickHouse-OLAP-yellow)
+![dbt](https://img.shields.io/badge/dbt-Data_Modeling-FF694B)
+![Grafana](https://img.shields.io/badge/Grafana-Realtime_BI-green)
+
+## 📌 Tổng quan dự án (Project Overview)
+Dự án này xây dựng một nền tảng dữ liệu thời gian thực (Real-time Data Platform) hoàn chỉnh (End-to-End) để xử lý dữ liệu hành vi người dùng (Clickstream) trên nền tảng thương mại điện tử. 
+
+Hệ thống có khả năng sinh dữ liệu giả lập, truyền tải qua Message Broker, xử lý luồng, lưu trữ tối ưu hóa cho phân tích (OLAP), chuẩn hóa dữ liệu và trực quan hóa lên Dashboard với độ trễ gần như bằng 0.
+
+## 🏗️ Kiến trúc hệ thống (Architecture)
+
+1. **Data Ingestion:** Kịch bản Python (Faker) đóng vai trò Data Generator, liên tục đẩy các sự kiện `view_item`, `add_to_cart`, `checkout` vào hệ thống. Tích hợp cảnh báo (Alerting) tự động qua Telegram khi luồng sinh dữ liệu gặp sự cố.
+2. **Message Broker:** Sử dụng **Redpanda** (tương thích Kafka) để hứng dữ liệu với hiệu năng cao và tiết kiệm RAM.
+3. **Stream Processing:** **Bytewax** (Python/Rust) đóng vai trò Consumer, thực hiện giải mã JSON, lọc dữ liệu rác và gom lô (Batching).
+4. **Data Storage:** Dữ liệu được đẩy vào kho **ClickHouse** sử dụng engine `MergeTree` tối ưu cho tốc độ ghi/đọc cực lớn.
+5. **Data Transformation:** Sử dụng **dbt (Data Build Tool)** để chuyển đổi (Transform) timestamp và áp dụng các bài kiểm tra chất lượng dữ liệu (Data Quality Tests) tự động.
+6. **Data Visualization:** **Grafana** kết nối trực tiếp với View của dbt trong ClickHouse để vẽ biểu đồ giám sát Real-time.
+
+## 🛠️ Công nghệ sử dụng (Tech Stack)
+* **Ngôn ngữ:** Python (Poetry quản lý môi trường)
+* **Infrastructure:** Docker Compose, Makefile
+* **Modern Data Stack:** Redpanda, Bytewax, ClickHouse, dbt, Grafana
+
+## 🚀 Hướng dẫn cài đặt và vận hành (How to Run)
+
+### 1. Yêu cầu hệ thống (Prerequisites)
+* Docker & Docker Compose
+* Python >= 3.10
+* Poetry
+
+### 2. Khởi động Hạ tầng (Infrastructure)
+Bật các container (Redpanda, ClickHouse, Grafana):
+```bash
+make up

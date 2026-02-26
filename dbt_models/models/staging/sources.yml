@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: ecommerce_raw
+    schema: ecommerce
+    tables:
+      - name: clickstream
+        description: "Dữ liệu raw clickstream đổ trực tiếp từ Kafka/Bytewax"
+        columns:
+          - name: user_id
+            tests:
+              - not_null # Kiểm tra xem có user_id nào bị trống không
+          - name: event_time
+            tests:
+              - not_null

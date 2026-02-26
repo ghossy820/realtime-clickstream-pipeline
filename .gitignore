@@ -1,0 +1,17 @@
+# Môi trường ảo Python & Cache
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Dữ liệu Docker (Tránh đẩy hàng GB database lên mạng)
+ch_data/
+redpanda_data/
+grafana_data/
+
+# dbt (Tránh đẩy file build tạm thời)
+dbt_models/target/
+dbt_models/dbt_packages/
+dbt_models/logs/
+
+# File cấu hình môi trường chứa mật khẩu (nếu có)
+.env

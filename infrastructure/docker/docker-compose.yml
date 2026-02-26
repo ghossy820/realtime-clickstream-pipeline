@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:latest
+    container_name: redpanda_broker
+    command:
+      - redpanda start
+      - --smp 1
+      - --memory 1G 
+      - --reserve-memory 0M
+      - --overprovisioned
+      - --node-id 0
+      - --check=false
+    ports:
+      - "9092:9092"
+      - "19092:19092"
+    deploy:
+      resources:
+        limits:
+          memory: 1.5G
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse_db
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    environment:
+      - CLICKHOUSE_USER=admin
+      - CLICKHOUSE_PASSWORD=admin
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    volumes:
+      - ./ch_data:/var/lib/clickhouse
+  
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana_bi
+    ports:
+      - "3000:3000"
+    environment:
+      # Lệnh này yêu cầu Grafana tự động cài đặt plugin kết nối với ClickHouse khi khởi động
+      - GF_INSTALL_PLUGINS=grafana-clickhouse-datasource
+    depends_on:
+      - clickhouse

@@ -1,0 +1,30 @@
+[0m18:47:49.404106 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a536fc6d060>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a536f303700>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a536f303d60>]}
+
+
+============================== 18:47:49.427444 | ccd77e17-060a-4314-9e72-58ce0d1a5704 ==============================
+[0m18:47:49.427444 [info ] [MainThread]: Running with dbt=1.11.6
+[0m18:47:49.428037 [debug] [MainThread]: running dbt with arguments {'log_cache_events': 'False', 'use_colors': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'indirect_selection': 'eager', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'write_json': 'True', 'no_print': 'None', 'use_experimental_parser': 'False', 'target_path': 'None', 'invocation_command': 'dbt init dbt_models', 'static_parser': 'True', 'profiles_dir': '/home/ghossy82011/.dbt', 'empty': 'None', 'debug': 'False', 'introspect': 'True', 'fail_fast': 'False', 'quiet': 'False', 'partial_parse': 'True', 'log_path': 'logs', 'warn_error': 'None', 'log_format': 'default', 'version_check': 'True'}
+[0m18:47:49.457388 [debug] [MainThread]: Starter project path: /home/ghossy82011/.cache/pypoetry/virtualenvs/real-time-clickstream-AxIJgysY-py3.10/lib/python3.10/site-packages/dbt/include/starter_project
+[0m18:47:49.460509 [info ] [MainThread]: 
+Your new dbt project "dbt_models" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m18:47:49.460959 [info ] [MainThread]: Setting up your profile.
+[0m18:47:55.754153 [info ] [MainThread]: No sample profile found for clickhouse.
+[0m18:47:55.755125 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 6.3968716, "process_in_blocks": "1216", "process_kernel_time": 0.332994, "process_mem_max_rss": "109852", "process_out_blocks": "24472", "process_user_time": 2.026049}
+[0m18:47:55.755552 [debug] [MainThread]: Command `dbt init` succeeded at 18:47:55.755465 after 6.40 seconds
+[0m18:47:55.755873 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a536fc6d060>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a536ef173a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a536e93f2e0>]}
+[0m18:47:55.756180 [debug] [MainThread]: Flushing usage events
+[0m18:48:00.288265 [debug] [MainThread]: An error was encountered while trying to flush usage events
